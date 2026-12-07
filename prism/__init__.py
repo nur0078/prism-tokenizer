@@ -108,6 +108,9 @@ def _bind_signatures(lib: ctypes.CDLL) -> None:
     lib.prism_train_from_bytes.argtypes = [POINTER(c_uint8), c_size_t, POINTER(_PrismTrainConfig)]
     lib.prism_train_from_bytes.restype = c_void_p
 
+    lib.prism_train_from_file.argtypes = [c_char_p, POINTER(_PrismTrainConfig)]
+    lib.prism_train_from_file.restype = c_void_p
+
     lib.prism_load.argtypes = [c_char_p]
     lib.prism_load.restype = c_void_p
 
@@ -289,7 +292,7 @@ class PrismTokenizer:
         *,
         min_pair_freq: int = 2,
         em_iterations: int = 5,
-        pmi_threshold: float = 3.5,
+        pmi_threshold: float = 4.5,
         candidate_oversample: float = 1.65,
         enable_case_morphism: bool = True,
         enable_numeric_alignment: bool = True,
@@ -314,6 +317,39 @@ class PrismTokenizer:
         handle = lib.prism_train_from_bytes(arr, len(raw), byref(cfg))
         if not handle:
             raise RuntimeError("PRISM training failed")
+        return cls(handle)
+
+    @classmethod
+    def train_file(
+        cls,
+        path: Union[str, Path],
+        vocab_size: int = 16384,
+        *,
+        min_pair_freq: int = 2,
+        em_iterations: int = 5,
+        pmi_threshold: float = 4.5,
+        candidate_oversample: float = 1.65,
+        enable_case_morphism: bool = True,
+        enable_numeric_alignment: bool = True,
+        enable_superwords: bool = True,
+        num_threads: int = 0,
+    ) -> "PrismTokenizer":
+        lib = _get_lib()
+        cfg = _PrismTrainConfig()
+        lib.prism_default_train_config(byref(cfg))
+        cfg.vocab_size = vocab_size
+        cfg.min_pair_freq = min_pair_freq
+        cfg.em_iterations = em_iterations
+        cfg.pmi_threshold = pmi_threshold
+        cfg.Candidate_oversample = candidate_oversample
+        cfg.enable_case_morphism = 1 if enable_case_morphism else 0
+        cfg.enable_numeric_alignment = 1 if enable_numeric_alignment else 0
+        cfg.enable_superwords = 1 if enable_superwords else 0
+        cfg.num_threads = num_threads
+
+        handle = lib.prism_train_from_file(str(path).encode("utf-8"), byref(cfg))
+        if not handle:
+            raise RuntimeError(f"PRISM file training failed on {path}")
         return cls(handle)
 
     @classmethod

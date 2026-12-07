@@ -58,6 +58,12 @@ PrismTokenizer* prism_train_from_bytes(
     const PrismTrainConfig* cfg
 );
 
+// Train a new PRISM tokenizer by streaming a large (>= 1 GB) corpus file from disk
+PrismTokenizer* prism_train_from_file(
+    const char* path,
+    const PrismTrainConfig* cfg
+);
+
 // Load/save compact zero-copy-ready binary .prsm model
 PrismTokenizer* prism_load(const char* path);
 int prism_save(const PrismTokenizer* tok, const char* path);

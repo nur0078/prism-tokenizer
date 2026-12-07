@@ -6,10 +6,11 @@ lib/
 *.so
 *.a
 
-# Python bytecode
+# Python bytecode & local venv
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv/
 
 # Ephemeral raw corpus dumps (JSON experimental readings in benchmarks/results/ ARE tracked)
 benchmarks/data/

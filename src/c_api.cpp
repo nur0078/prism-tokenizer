@@ -74,7 +74,7 @@ void prism_default_train_config(PrismTrainConfig* cfg) {
     cfg->vocab_size               = 32768;
     cfg->min_pair_freq            = 2;
     cfg->em_iterations            = 5;
-    cfg->pmi_threshold            = 3.5f;
+    cfg->pmi_threshold            = 4.5f;
     cfg->Candidate_oversample     = 1.65f;
     cfg->enable_case_morphism     = 1;
     cfg->enable_numeric_alignment = 1;
@@ -97,6 +97,26 @@ PrismTokenizer* prism_train_from_bytes(
         std::string_view sv(reinterpret_cast<const char*>(data ? data : reinterpret_cast<const uint8_t*>("")), len);
         auto* handle = new PrismTokenizer();
         handle->inner = prism::Tokenizer::train(sv, local_cfg);
+        return handle;
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+PrismTokenizer* prism_train_from_file(
+    const char* path,
+    const PrismTrainConfig* cfg
+) {
+    if (!path) return nullptr;
+    try {
+        PrismTrainConfig local_cfg;
+        if (cfg) {
+            local_cfg = *cfg;
+        } else {
+            prism_default_train_config(&local_cfg);
+        }
+        auto* handle = new PrismTokenizer();
+        handle->inner = prism::Tokenizer::train_from_file(std::string(path), local_cfg);
         return handle;
     } catch (...) {
         return nullptr;

@@ -3,7 +3,7 @@ NVCC     := /usr/local/cuda/bin/nvcc
 CUDA_INC := /usr/local/cuda/include
 CUDA_LIB := /usr/local/cuda/lib64
 
-CXXFLAGS := -std=c++23 -O3 -march=native -mtune=native -fPIC -Wall -Wextra -pthread -Iinclude -Isrc -I$(CUDA_INC)
+CXXFLAGS := -std=c++20 -O3 -march=native -mtune=native -fPIC -Wall -Wextra -pthread -Iinclude -Isrc -I$(CUDA_INC)
 NVFLAGS  := -std=c++20 -O3 -arch=native -Xcompiler "-fPIC -O3 -march=native -Wall" -Iinclude -Isrc
 
 BUILD_DIR := build

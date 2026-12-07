@@ -34,6 +34,7 @@ public:
     Tokenizer& operator=(Tokenizer&&) noexcept;
 
     static Tokenizer train(std::string_view corpus, const PrismTrainConfig& cfg);
+    static Tokenizer train_from_file(const std::string& path, const PrismTrainConfig& cfg);
     static Tokenizer load(const std::string& path);
     bool save(const std::string& path) const;
 

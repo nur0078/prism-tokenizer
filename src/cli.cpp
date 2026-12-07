@@ -86,13 +86,12 @@ int main(int argc, char** argv) {
         std::string model_path  = argv[3];
         uint32_t vocab_size     = (argc >= 5) ? static_cast<uint32_t>(std::stoul(argv[4])) : 16384u;
 
-        std::string corpus = read_all_file(corpus_path);
         PrismTrainConfig cfg;
         prism_default_train_config(&cfg);
         cfg.vocab_size = vocab_size;
 
         auto t0 = std::chrono::steady_clock::now();
-        auto tok = prism::Tokenizer::train(corpus, cfg);
+        auto tok = prism::Tokenizer::train_from_file(corpus_path, cfg);
         auto t1 = std::chrono::steady_clock::now();
         double sec = std::chrono::duration<double>(t1 - t0).count();
 
@@ -101,13 +100,13 @@ int main(int argc, char** argv) {
             return 1;
         }
 
-        auto ids = tok.encode(corpus, 0);
-        double bpt = ids.empty() ? 0.0 : static_cast<double>(corpus.size()) / static_cast<double>(ids.size());
+        std::ifstream sz_in(corpus_path, std::ios::binary | std::ios::ate);
+        size_t file_bytes = sz_in ? static_cast<size_t>(sz_in.tellg()) : 0;
         std::printf("Trained PRISM model -> %s\n", model_path.c_str());
         std::printf("  Vocab size      : %u (max token len: %u bytes)\n", tok.vocab_size(), tok.max_token_bytes());
-        std::printf("  Train wall time : %.3f s (%.2f MB/s)\n", sec, (corpus.size() / (1024.0 * 1024.0)) / sec);
-        std::printf("  Corpus ratio    : %.3f bytes/token (%zu bytes -> %zu tokens)\n",
-                    bpt, corpus.size(), ids.size());
+        std::printf("  Train wall time : %.3f s (%.2f MB/s across %.2f MB)\n",
+                    sec, (file_bytes / (1024.0 * 1024.0)) / std::max(1e-6, sec),
+                    file_bytes / (1024.0 * 1024.0));
         return 0;
     }
 
