@@ -1,0 +1,15 @@
+# Compiled build artifacts
+build/
+bin/
+lib/
+*.o
+*.so
+*.a
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Ephemeral raw corpus dumps (JSON experimental readings in benchmarks/results/ ARE tracked)
+benchmarks/data/

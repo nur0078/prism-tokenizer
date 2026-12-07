@@ -1,0 +1,9 @@
+{
+  "vocab_size": 4096,
+  "models": {
+    "Byte-BPE": {"bpt_overall": 1.9581, "bpt_prose": 2.47616, "bpt_code": 1.83448, "bpt_math": 1.90278, "bpt_multi": 1.67509, "bpt_case_ood": 1.64784, "renyi_eff": 0.359375, "active_pct": 59.8382, "stem_share_pct": 0, "int_align_pct": 99.5, "dec_align_pct": 76.5, "cpu1_mbs": 78.4795, "cpumt_mbs": 0, "gpu_vram_enc_mbs": 0, "gpu_vram_dec_mbs": 0},
+    "Regex-BPE": {"bpt_overall": 2.05249, "bpt_prose": 2.55503, "bpt_code": 2.2303, "bpt_math": 1.4833, "bpt_multi": 1.68727, "bpt_case_ood": 1.6943, "renyi_eff": 0.525826, "active_pct": 60.7255, "stem_share_pct": 0, "int_align_pct": 74, "dec_align_pct": 100, "cpu1_mbs": 88.0327, "cpumt_mbs": 0, "gpu_vram_enc_mbs": 0, "gpu_vram_dec_mbs": 0},
+    "Unigram-LM": {"bpt_overall": 2.11579, "bpt_prose": 2.83945, "bpt_code": 2.40875, "bpt_math": 1.35352, "bpt_multi": 1.69343, "bpt_case_ood": 1.69544, "renyi_eff": 0.479228, "active_pct": 76.096, "stem_share_pct": 0, "int_align_pct": 100, "dec_align_pct": 100, "cpu1_mbs": 95.3908, "cpumt_mbs": 0, "gpu_vram_enc_mbs": 0, "gpu_vram_dec_mbs": 0},
+    "PRISM": {"bpt_overall": 2.37737, "bpt_prose": 3.34012, "bpt_code": 2.65239, "bpt_math": 1.55684, "bpt_multi": 1.67711, "bpt_case_ood": 2.0004, "renyi_eff": 0.498715, "active_pct": 79.88, "stem_share_pct": 87.1875, "int_align_pct": 100, "dec_align_pct": 100, "cpu1_mbs": 58.7927, "cpumt_mbs": 271.328, "gpu_vram_enc_mbs": 1303.03, "gpu_vram_dec_mbs": 35152.3}
+  }
+}
