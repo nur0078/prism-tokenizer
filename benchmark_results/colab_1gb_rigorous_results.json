@@ -1,0 +1,179 @@
+{
+  "train_corpus_bytes": 807503099,
+  "train_test_overlap_lines": 0,
+  "intrinsic_unseen_v16k": [
+    {
+      "name": "PRISM (16k, 1GB)",
+      "vocab": 16384,
+      "bpt_Prose": 2.9588799158723527,
+      "bpt_Code": NaN,
+      "bpt_Multi": 2.68705823141235,
+      "bpt_Math": 2.403641218374587,
+      "bpt_All": 2.7478968637615693,
+      "single_byte_pct": 43.89316953439819,
+      "renyi_2.5": 0.4379769855396734,
+      "active_pct": 99.066162109375
+    },
+    {
+      "name": "HF Byte-BPE (16k, 1GB)",
+      "vocab": 16384,
+      "bpt_Prose": 4.166710965978129,
+      "bpt_Code": NaN,
+      "bpt_Multi": 3.2327193394272458,
+      "bpt_Math": 3.352488920756958,
+      "bpt_All": 3.6697680064723612,
+      "single_byte_pct": 15.821876497829212,
+      "renyi_2.5": 0.5268389302755708,
+      "active_pct": 99.15771484375
+    },
+    {
+      "name": "SentencePiece (16k, 1GB)",
+      "vocab": 16384,
+      "bpt_Prose": 4.2173000983214886,
+      "bpt_Code": NaN,
+      "bpt_Multi": 3.508431905370844,
+      "bpt_Math": 3.541965142375625,
+      "bpt_All": 3.837790146970453,
+      "single_byte_pct": 16.221058053401737,
+      "renyi_2.5": 0.5144431828443221,
+      "active_pct": 98.724365234375
+    },
+    {
+      "name": "OpenAI cl100k (100k ref)",
+      "vocab": 100277,
+      "bpt_Prose": 4.752966060400432,
+      "bpt_Code": NaN,
+      "bpt_Multi": 2.8175445102534935,
+      "bpt_Math": 3.8977186758624742,
+      "bpt_All": 3.8026027882589077,
+      "single_byte_pct": 16.218734265540196,
+      "renyi_2.5": 0.46161626264688044,
+      "active_pct": 53.80196854712447
+    },
+    {
+      "name": "OpenAI o200k (200k ref)",
+      "vocab": 200019,
+      "bpt_Prose": 4.801662769550533,
+      "bpt_Code": NaN,
+      "bpt_Multi": 4.334366428963247,
+      "bpt_Math": 3.9756406366473005,
+      "bpt_All": 4.470413790005957,
+      "single_byte_pct": 13.316379148895422,
+      "renyi_2.5": 0.4157665342988949,
+      "active_pct": 41.32257435543623
+    }
+  ],
+  "small_lm_bpb": [
+    {
+      "name": "PRISM (16k)",
+      "val_bpt": 2.9263,
+      "final_val_bpb": 2.1724,
+      "history": [
+        {
+          "step": 200,
+          "val_bpb": 4.6813,
+          "elapsed_s": 55.0
+        },
+        {
+          "step": 400,
+          "val_bpb": 2.7332,
+          "elapsed_s": 109.3
+        },
+        {
+          "step": 600,
+          "val_bpb": 2.4029,
+          "elapsed_s": 164.7
+        },
+        {
+          "step": 800,
+          "val_bpb": 2.2637,
+          "elapsed_s": 219.5
+        },
+        {
+          "step": 1000,
+          "val_bpb": 2.2063,
+          "elapsed_s": 274.5
+        },
+        {
+          "step": 1200,
+          "val_bpb": 2.1724,
+          "elapsed_s": 329.3
+        }
+      ]
+    },
+    {
+      "name": "HF Byte-BPE (16k)",
+      "val_bpt": 3.7987,
+      "final_val_bpb": 2.3977,
+      "history": [
+        {
+          "step": 200,
+          "val_bpb": 5.0577,
+          "elapsed_s": 55.2
+        },
+        {
+          "step": 400,
+          "val_bpb": 5.6785,
+          "elapsed_s": 109.9
+        },
+        {
+          "step": 600,
+          "val_bpb": 2.705,
+          "elapsed_s": 164.9
+        },
+        {
+          "step": 800,
+          "val_bpb": 2.5177,
+          "elapsed_s": 219.7
+        },
+        {
+          "step": 1000,
+          "val_bpb": 2.4365,
+          "elapsed_s": 274.6
+        },
+        {
+          "step": 1200,
+          "val_bpb": 2.3977,
+          "elapsed_s": 329.5
+        }
+      ]
+    },
+    {
+      "name": "SentencePiece (16k)",
+      "val_bpt": 3.9719,
+      "final_val_bpb": 2.2599,
+      "history": [
+        {
+          "step": 200,
+          "val_bpb": 4.4159,
+          "elapsed_s": 54.9
+        },
+        {
+          "step": 400,
+          "val_bpb": 2.6288,
+          "elapsed_s": 109.6
+        },
+        {
+          "step": 600,
+          "val_bpb": 5.621,
+          "elapsed_s": 164.5
+        },
+        {
+          "step": 800,
+          "val_bpb": 2.4243,
+          "elapsed_s": 219.4
+        },
+        {
+          "step": 1000,
+          "val_bpb": 2.2898,
+          "elapsed_s": 274.3
+        },
+        {
+          "step": 1200,
+          "val_bpb": 2.2599,
+          "elapsed_s": 329.1
+        }
+      ]
+    }
+  ]
+}
