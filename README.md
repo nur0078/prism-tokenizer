@@ -16,3 +16,11 @@ Below are the diagnostic summary plots showing learning curves and throughput be
 - **Curricular Arithmetic Exact-Match Performance**
 
 All results generated programmatically on Google Colab hardware suites.
+
+## Running and publishing from Colab
+
+- [Full recorded benchmark notebook](notebooks/prism_1gb_rigorous_benchmark.ipynb): public GitHub clone, no GitHub token required. Hugging Face authentication for dataset access is unchanged. Run the benchmark on a CUDA runtime; download the JSON and ZIP of named figures/results when finished.
+- The earlier notebook generator (`python notebooks/build_colab_notebook.py`) produces the separate, lightweight `notebooks/prism_1gb_generated_benchmark.ipynb`. It does not overwrite the full recorded notebook or its historical outputs.
+- Review the downloaded artifacts, then upload only the intended results and figures to a new GitHub branch and open a normal pull request against `main`. Neither notebook writes to GitHub, rewrites the README, nor commits/pushes automatically. Keep previous benchmark results.
+
+If reusing an older Colab checkout, the setup cell resets this repository's origin to its public URL. Use a fresh runtime instead of discarding uncommitted or local-only changes.
