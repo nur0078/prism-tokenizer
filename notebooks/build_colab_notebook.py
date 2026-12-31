@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the turnkey Google Colab notebook `notebooks/prism_1gb_rigorous_benchmark.ipynb`."""
+"""Generates the legacy/lightweight benchmark notebook without overwriting the recorded full run."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_NB = ROOT / "notebooks" / "prism_1gb_rigorous_benchmark.ipynb"
+OUT_NB = ROOT / "notebooks" / "prism_1gb_generated_benchmark.ipynb"
 
 
 def md_cell(text: str) -> dict:
@@ -44,7 +44,7 @@ This turnkey Google Colab notebook validates **PRISM** under strict, publication
    - Compares **tokenizer-invariant Held-Out Bits-per-Byte (BPB)** across identical compute budgets
    - Evaluates **Unseen 4–7 Digit & Decimal Arithmetic Exact-Match Accuracy** to test whether PRISM's Radix-1000 alignment improves actual neural arithmetic.
 
-> **Setup**: Go to **Runtime -> Change runtime type -> GPU (T4 / L4 / A100)**, then click **Runtime -> Run all**."""
+> **Setup**: Go to **Runtime -> Change runtime type -> GPU (T4 / L4 / A100)**, then click **Runtime -> Run all**. The public repo clones without a GitHub token; save results and publish via a separate branch/PR."""
     ),
     code_cell(
         """# Cell 1: Check GPU & install real tokenizer libraries (PyTorch CUDA is pre-installed on Colab)
@@ -54,23 +54,50 @@ This turnkey Google Colab notebook validates **PRISM** under strict, publication
 """
     ),
     code_cell(
-        """# Cell 2: Clone PRISM repo (private repo uses Colab Secret 'GITHUB_TOKEN' or getpass), build & verify GPU parity
-import os, getpass, subprocess
+        """# Cell 2: Clone the public PRISM repo, build & test (CUDA on Colab)
+import os, subprocess
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REPO_DIR = Path("/content/prism-tokenizer")
+PUBLIC_REPO_URL = "https://github.com/nur0078/prism-tokenizer.git"
+git_env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+
+def public_git(*args, **kwargs):
+    return subprocess.run(
+        ["git", "-c", "credential.helper=", "-c", "http.extraHeader=", *args],
+        env=git_env, check=True, **kwargs,
+    )
+
 if not REPO_DIR.exists():
-    token = os.environ.get("GITHUB_TOKEN", "")
-    if not token:
-        try:
-            from google.colab import userdata
-            token = userdata.get("GITHUB_TOKEN") or ""
-        except Exception:
-            token = ""
-    if not token:
-        token = getpass.getpass("Enter GitHub PAT (repo read access) for private repo nur0078/prism-tokenizer: ")
-    url = f"https://{token}@github.com/nur0078/prism-tokenizer.git"
-    subprocess.run(["git", "clone", url, str(REPO_DIR)], check=True)
+    public_git("clone", "--branch", "main", PUBLIC_REPO_URL, str(REPO_DIR))
+else:
+    # Reuse only this repository. Remove old credential-bearing origin URLs
+    # from earlier notebook versions without printing or reusing them.
+    remote = public_git("-C", str(REPO_DIR), "config", "--get",
+                        "remote.origin.url", capture_output=True, text=True).stdout.strip()
+    parsed = urlsplit(remote)
+    if parsed.hostname != "github.com" or parsed.path.rstrip("/") not in (
+        "/nur0078/prism-tokenizer", "/nur0078/prism-tokenizer.git",
+    ):
+        raise RuntimeError("Unexpected checkout. Use a fresh Colab runtime.")
+    public_git("-C", str(REPO_DIR), "config", "--replace-all",
+               "remote.origin.url", PUBLIC_REPO_URL)
+    public_git("-C", str(REPO_DIR), "config", "--replace-all",
+               "remote.origin.pushurl", PUBLIC_REPO_URL)
+    branch = public_git("-C", str(REPO_DIR), "branch", "--show-current",
+                        capture_output=True, text=True).stdout.strip()
+    dirty = public_git("-C", str(REPO_DIR), "status", "--porcelain", "--untracked-files=no",
+                       capture_output=True, text=True).stdout.strip()
+    if branch != "main" or dirty:
+        raise RuntimeError("Existing checkout has changes or is not on main. Preserve your work and use a fresh runtime.")
+    public_git("-C", str(REPO_DIR), "pull", "--ff-only", "origin", "main")
+    head = public_git("-C", str(REPO_DIR), "rev-parse", "HEAD",
+                      capture_output=True, text=True).stdout.strip()
+    upstream = public_git("-C", str(REPO_DIR), "rev-parse", "FETCH_HEAD",
+                          capture_output=True, text=True).stdout.strip()
+    if head != upstream:
+        raise RuntimeError("Existing main contains local commits. Preserve your work and use a fresh runtime.")
 
 os.chdir(REPO_DIR)
 subprocess.run(["make", "clean"], check=True)
@@ -673,6 +700,19 @@ axes[2].legend()
 plt.tight_layout()
 plt.savefig(WORK_DIR / "prism_1gb_rigorous_summary.png", dpi=180)
 plt.show()
+
+# Save named outputs without modifying the checkout or publishing to GitHub.
+import zipfile
+archive = WORK_DIR / "prism_generated_artifacts.zip"
+with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipf:
+    for path in (out_json, WORK_DIR / "prism_1gb_rigorous_summary.png"):
+        zipf.write(path, arcname=path.name)
+print(f"Saved artifact archive -> {archive}")
+try:
+    from google.colab import files
+    files.download(str(archive))
+except Exception:
+    print("Download the archive from the Colab file tree.")
 """
     ),
 ]
